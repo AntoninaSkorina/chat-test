@@ -105,7 +105,7 @@ npm start
 
 Open `http://localhost:4200`.
 
-> The Angular 20 dev server runs on Vite with HMR. Make sure the backend is running on `http://localhost:3000` — the frontend calls it at that address (see `src/app/api.service.ts`).
+> The Angular 20 dev server runs on Vite with HMR. Make sure the backend is running on `http://localhost:3000` (port can be changed in backend/.env file) — the frontend calls it at that address (see `proxy.conf.json`).
 
 ### 4.3. Production build
 
