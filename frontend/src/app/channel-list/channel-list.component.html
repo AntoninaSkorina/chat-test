@@ -1,0 +1,35 @@
+<div class="row">
+  <div class="col-md-4">
+    <div class="list-group">
+      @for (ch of channels(); track ch.id) {
+        <button
+          type="button"
+          class="list-group-item list-group-item-action"
+          [class.active]="ch.id === selectedChannelId()"
+          (click)="selectChannel(ch.id)"
+        >
+          <div class="d-flex justify-content-between align-items-center">
+            <strong>{{ ch.name }}</strong>
+            @if (ch.unread_count > 0) {
+              <span class="badge bg-danger rounded-pill">{{ ch.unread_count }}</span>
+            }
+          </div>
+          @if (ch.latest_message_content) {
+            <small class="text-muted d-block text-truncate">
+              @if (ch.latest_message_type === 'text') {
+                {{ ch.latest_message_content }}
+              } @else {
+                [image]
+              }
+            </small>
+          }
+        </button>
+      }
+    </div>
+  </div>
+  <div class="col-md-8">
+    @if (selectedChannelId()) {
+      <app-message-list [channelId]="selectedChannelId()!" />
+    }
+  </div>
+</div>

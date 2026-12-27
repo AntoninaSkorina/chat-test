@@ -1,0 +1,23 @@
+.channel {
+  padding: 0.5rem;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+
+  &.active {
+    background: #eef;
+  }
+}
+
+.unread {
+  background: #c00;
+  color: white;
+  border-radius: 10px;
+  padding: 1px 6px;
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+.preview {
+  color: #666;
+  font-size: 12px;
+}
