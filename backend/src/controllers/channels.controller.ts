@@ -16,7 +16,7 @@ export class ChannelsController {
   }
 
   @Get('/')
-  async getChannels(@QueryParams('userId') userId: number) {
+  async getChannels(@QueryParams('userId') userId?: number) {
     if (!userId) {
       throw new Error('userId is required');
     }

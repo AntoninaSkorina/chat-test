@@ -192,9 +192,6 @@ chat-test/
 │   │   └── styles.scss                     # Bootstrap SCSS import + custom styles
 │   ├── proxy.conf.json                     # Vite dev proxy → backend
 │   ├── angular.json                        # Builders, proxy, styles, fileReplacements
-
-│   ├── .env.development              # Dev config (apiUrl: '/api')
-│   └── .env.production               # Prod config (apiUrl: '...') not in git -> add on server
 │   ├── .eslintrc.json
 │   ├── .prettierrc
 │   ├── package.json

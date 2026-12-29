@@ -1,5 +1,9 @@
 <div class="row">
   <div class="col-md-4">
+    @if (error()) {
+      <div class="alert alert-danger">{{ error() }}</div>
+    }
+
     <div class="list-group">
       @for (ch of channels(); track ch.id) {
         <button
@@ -17,7 +21,7 @@
           @if (ch.latest_message_content) {
             <small class="text-muted d-block text-truncate">
               @if (ch.latest_message_type === 'text') {
-                {{ ch.latest_message_content }}
+                <span [innerHtml]="ch.latest_message_content | safeText"></span>
               } @else {
                 [image]
               }
@@ -28,8 +32,8 @@
     </div>
   </div>
   <div class="col-md-8">
-    @if (selectedChannelId()) {
-      <app-message-list [channelId]="selectedChannelId()!" />
+    @if (selectedChannelId(); as channelId) {
+      <app-message-list [channelId]="channelId" />
     }
   </div>
 </div>

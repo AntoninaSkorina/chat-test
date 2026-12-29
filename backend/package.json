@@ -5,12 +5,12 @@
   "type": "module",
   "scripts": {
     "start": "nodemon --exec \"node --import @swc-node/register/esm-register\" src/index.ts",
-    "start:prod": "node src/index.js",
+    "start:prod": "node dist/index.js",
     "build": "tsc",
     "lint": "eslint src --ext .ts",
     "lint:fix": "eslint src --ext .ts --fix",
     "format": "prettier --write \"src/**/*.ts\"",
-    "test": "jest"
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
   },
   "dependencies": {
     "@tsed/common": "^8.0.0",

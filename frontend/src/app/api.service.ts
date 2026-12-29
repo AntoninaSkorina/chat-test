@@ -1,11 +1,11 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../environments/environment';
 
 export interface Message {
   id: number;
   channel_id: number;
-  user_id: string;
   content: string;
   type: 'text' | 'image';
   created_at: string;
@@ -25,11 +25,7 @@ export interface Channel {
 export class ApiService {
   private readonly http = inject(HttpClient);
 
-  // in dev: NG_APP_API_URL not set → '/api' is used → Vite proxy.
-  // in prod: NG_APP_API_URL is set → absolute URL is used.
-  private readonly base = import.meta.env.NG_APP_API_URL
-    ? `${import.meta.env.NG_APP_API_URL}/api`
-    : '/api';
+  private readonly base = environment.apiUrl;
 
   getMessages(channelId: number): Observable<Message[]> {
     return this.http.get<Message[]>(`${this.base}/channels/${channelId}/messages`);

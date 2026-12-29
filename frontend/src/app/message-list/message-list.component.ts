@@ -13,11 +13,12 @@ import { CommonModule } from '@angular/common';
 import { ApiService, Message } from '../api.service';
 import { IsBase64ImagePipe } from '../pipes/is-base64-image.pipe';
 import { interval, Subscription, switchMap, startWith, catchError, of } from 'rxjs';
+import { SafeTextPipe } from '../pipes/safe-text.pipe';
 
 @Component({
   selector: 'app-message-list',
   standalone: true,
-  imports: [CommonModule, IsBase64ImagePipe],
+  imports: [CommonModule, IsBase64ImagePipe, SafeTextPipe],
   templateUrl: './message-list.component.html',
   styleUrls: ['./message-list.component.scss'],
 })
@@ -30,7 +31,7 @@ export class MessageListComponent implements OnInit, OnChanges, OnDestroy {
 
   // Reactive "now" signal: updated every second so `visibleMessages` recomputes
   // even if no new messages arrive from the server.
-  private readonly now = signal(Date.now());
+  readonly now = signal(Date.now());
 
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
